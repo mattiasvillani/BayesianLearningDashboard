@@ -82,6 +82,10 @@ export default {
           path: "/likelihood/maximum-likelihood-exponential-data"
         },
         {
+          name: "MLE - Gaussian data",
+          path: "/likelihood/maximum-likelihood-gaussian-data"
+        },
+        {
           name: "MLE - Uniform data",
           path: "/likelihood/maximum-likelihood-uniform-data"
         }

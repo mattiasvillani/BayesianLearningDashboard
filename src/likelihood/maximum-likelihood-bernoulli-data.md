@@ -40,6 +40,8 @@ ${tex`X_1,\ldots,X_n \overset{\mathrm{indep}}{\sim} \operatorname{Bern}(\theta)`
 <b>Data</b>
 ${nInput}
 ${sInput}
+
+<b>Selected parameter value for evaluating fit</b>
 ${thetaInput}
 
 <b>Plot settings</b>

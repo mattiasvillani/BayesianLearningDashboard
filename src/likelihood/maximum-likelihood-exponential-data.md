@@ -11,9 +11,11 @@ import {mvcolors} from "../components/mvcolors.js";
 
 ```js
 const lambdaMax = 5;
-const lambdaTrue = 1;
+```
+
+```js
 const rng = d3.randomLcg(20240516 + regenerate);
-const exponentialDraw = d3.randomExponential.source(rng)(lambdaTrue);
+const exponentialDraw = d3.randomExponential.source(rng)(lambdaDgp);
 const fullData = Array.from({length: 1000}, () => exponentialDraw());
 const xMax = Math.ceil(2 * d3.max(fullData)) / 2;
 const numBins = 24;
@@ -32,14 +34,17 @@ ${tex`X_1,\ldots,X_n \mid \lambda \sim \operatorname{Expon}(\lambda)`}
 
 <div class="card" style="margin: 0;">
 
-<b>Data</b>
+<b>${html`Data generating process: ${tex`\operatorname{Expon}(\lambda^\star)`}`}</b>
 <div style="display: flex; align-items: center; gap: 1rem;">
-<div style="flex: 1;">
+<div class="data-sliders" style="flex: 1; min-width: 0;">
 ${nInput}
-${lambdaInput}
+${lambdaDgpInput}
 </div>
 ${regenerateInput}
 </div>
+
+<b>Selected parameter value for evaluating fit</b>
+<div class="data-sliders">${lambdaInput}</div>
 
 <b>Plot settings</b>
 ${rightPlotInput}
@@ -48,6 +53,12 @@ ${showMLEInput}
 ```js
 const nInput = Inputs.range([1, 1000], {value: 20, step: 1, label: tex`n`});
 const n = view(nInput);
+```
+
+```js
+// Kept below lambdaMax so the MLE usually stays inside the plotted λ range
+const lambdaDgpInput = Inputs.range([0.1, 4], {value: 1, step: 0.05, label: tex`\lambda^\star`});
+const lambdaDgp = view(lambdaDgpInput);
 ```
 
 ```js
@@ -192,6 +203,12 @@ Plot.plot({
 </div>
 
 <style>
+
+/* Same label width for n, λ* and λ so their number boxes line up */
+.card .data-sliders form[class="inputs-3a86ea"] > label {
+  width: 2.2rem;
+  margin-right: 0.5rem;
+}
 
 form.inputs-3a86ea-checkbox {
   display: flex;

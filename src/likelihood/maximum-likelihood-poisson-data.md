@@ -22,8 +22,11 @@ function logFactorial(k) {
 function poissonPmf(k, lam) {
   return Math.exp(k * Math.log(lam) - lam - logFactorial(k));
 }
+```
+
+```js
 const rng = d3.randomLcg(20240516 + regenerate);
-const poissonDraw = d3.randomPoisson.source(rng)(5);
+const poissonDraw = d3.randomPoisson.source(rng)(lambdaDgp);
 const fullData = Array.from({length: 1000}, () => poissonDraw());
 ```
 
@@ -40,14 +43,17 @@ ${tex`X_1,\ldots,X_n \overset{\mathrm{indep}}{\sim} \operatorname{Poisson}(\lamb
 
 <div class="card" style="margin: 0;">
 
-<b>Data</b>
+<b>${html`Data generating process: ${tex`\mathrm{Poisson}(\lambda^\star)`}`}</b>
 <div style="display: flex; align-items: center; gap: 1rem;">
-<div style="flex: 1;">
+<div class="data-sliders" style="flex: 1; min-width: 0;">
 ${nInput}
-${lambdaInput}
+${lambdaDgpInput}
 </div>
 ${regenerateInput}
 </div>
+
+<b>Selected parameter value for evaluating fit</b>
+<div class="data-sliders">${lambdaInput}</div>
 
 <b>Plot settings</b>
 ${rightPlotInput}
@@ -56,6 +62,12 @@ ${showMLEInput}
 ```js
 const nInput = Inputs.range([1, 1000], {value: 20, step: 1, label: tex`n`});
 const n = view(nInput);
+```
+
+```js
+// Capped at 12 so nearly all draws fall within the plotted 0–20 range of counts
+const lambdaDgpInput = Inputs.range([0.1, 12], {value: 5, step: 0.1, label: tex`\lambda^\star`});
+const lambdaDgp = view(lambdaDgpInput);
 ```
 
 ```js
@@ -203,6 +215,12 @@ Plot.plot({
 ${notebookLink("https://observablehq.com/@mattiasvillani/maximum-likelihood-for-iid-poisson-data")}
 
 <style>
+
+/* Same label width for n, λ_dgp and λ so their number boxes line up */
+.card .data-sliders form[class="inputs-3a86ea"] > label {
+  width: 2.2rem;
+  margin-right: 0.5rem;
+}
 
 form.inputs-3a86ea-checkbox {
   display: flex;

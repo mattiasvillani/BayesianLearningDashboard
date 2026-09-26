@@ -11,9 +11,11 @@ import {mvcolors} from "../components/mvcolors.js";
 
 ```js
 const thetaMax = 5;
-const thetaTrue = 2;
+```
+
+```js
 const rng = d3.randomLcg(20240516 + regenerate);
-const uniformDraw = d3.randomUniform.source(rng)(0, thetaTrue);
+const uniformDraw = d3.randomUniform.source(rng)(0, thetaDgp);
 const fullData = Array.from({length: 1000}, () => uniformDraw());
 const numBins = 25;
 ```
@@ -31,14 +33,17 @@ ${tex`X_1,\ldots,X_n \mid \theta \overset{\mathrm{iid}}{\sim} \operatorname{Unif
 
 <div class="card" style="margin: 0;">
 
-<b>Data</b>
+<b>${html`Data generating process: ${tex`\operatorname{Unif}(0,\theta^\star)`}`}</b>
 <div style="display: flex; align-items: center; gap: 1rem;">
-<div style="flex: 1;">
+<div class="data-sliders" style="flex: 1; min-width: 0;">
 ${nInput}
-${thetaInput}
+${thetaDgpInput}
 </div>
 ${regenerateInput}
 </div>
+
+<b>Selected parameter value for evaluating fit</b>
+<div class="data-sliders">${thetaInput}</div>
 
 <b>Plot settings</b>
 ${rightPlotInput}
@@ -47,6 +52,11 @@ ${showMLEInput}
 ```js
 const nInput = Inputs.range([1, 1000], {value: 20, step: 1, label: tex`n`});
 const n = view(nInput);
+```
+
+```js
+const thetaDgpInput = Inputs.range([0.1, thetaMax], {value: 2, step: 0.01, label: tex`\theta^\star`});
+const thetaDgp = view(thetaDgpInput);
 ```
 
 ```js
@@ -194,6 +204,12 @@ Plot.plot({
 </div>
 
 <style>
+
+/* Same label width for the data generating and selected parameter sliders so their number boxes line up */
+.card .data-sliders form[class="inputs-3a86ea"] > label {
+  width: 2.2rem;
+  margin-right: 0.5rem;
+}
 
 form.inputs-3a86ea-checkbox {
   display: flex;
