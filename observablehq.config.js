@@ -92,6 +92,16 @@ export default {
       ]
     },
     {
+      name: "Posterior approximation",
+      open: false,
+      pages: [
+        {
+          name: "Beta model for proportions",
+          path: "/posterior-approximation/beta-model"
+        }
+      ]
+    },
+    {
       name: "Probability",
       open: false,
       pages: [

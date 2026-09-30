@@ -460,3 +460,17 @@ export function ternaryDensity(density, resolution, options = {}) {
 
   return svg.node();
 }
+
+// digamma and trigamma via standard asymptotic-series approximations (mathjs has no special function for these)
+export function digamma(x) {
+  let r = 0;
+  while (x < 6) { r -= 1 / x; x += 1; }
+  const x2 = 1 / (x * x);
+  return r + Math.log(x) - 1 / (2 * x) - x2 * (1 / 12 - x2 * (1 / 120 - x2 * (1 / 252 - x2 * (1 / 240 - x2 / 132))));
+}
+
+export function trigamma(x) {
+  let r = 0;
+  while (x < 6) { r += 1 / (x * x); x += 1; }
+  return r + 1 / x + 1 / (2 * x ** 2) + 1 / (6 * x ** 3) - 1 / (30 * x ** 5) + 1 / (42 * x ** 7) - 1 / (30 * x ** 9);
+}
